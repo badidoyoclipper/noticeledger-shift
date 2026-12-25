@@ -15,10 +15,15 @@ The Shift Lead, 89 out of 100, good work: The brackets are gone and the cutoff c
 
 
 def main():
+    # The whole shift must stay inside the bounty limit, and the
+    # cutoff the Shift Lead verified must be present in the text.
     assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
+    assert "2027-11-16" in ENTRY
+    assert "89 out of 100" in ENTRY
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    print(len(ENTRY))
 
 
 if __name__ == "__main__":
